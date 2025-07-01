@@ -1,0 +1,19 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+
+    --color-primary: #71C9CE;         /* Marine Aqua */
+    --color-accent: #4BBFC6;          /* Teal Accent */
+    --color-secondary-1: #A6E3E9;     /* Light Teal */
+    --color-secondary-2: #CBF1F5;     /* Soft Blue Tint */
+
+    --color-background: #E3FDFD;      /* Main UI background */
+    --color-surface: #FFFFFF;         /* Cards, modals, containers */
+
+    --color-text-primary: #000000;    /* Deep Black Text */
+    --color-text-secondary: #333333;  /* Dimmed Heading/Subtext */
+   
+    --color-success: #2E7D32;         /* Forest Green */
+    --color-warning: #F9A825;         /* Goldenrod */
+    --color-error: #C62828;           /* Rich Red */
+    --color-info: #0288D1;            /* Bold Sky Blue */
+  }

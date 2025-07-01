@@ -1,0 +1,37 @@
+<app-jobseeker-header></app-jobseeker-header>
+
+<div class="job-detail mt-5 pt-5" *ngIf="job">
+  <header class="job-header">
+    <h1 class="job-title">{{ job.jobTitle }}</h1>
+    <p class="company-name">{{ job.companyName }}</p>
+    <p class="posted-date">Posted on: {{ job.postedDate | date:'longDate' }}</p>
+  </header>
+
+  <section class="job-summary">
+    <div class="info-block"><strong>Job Location:</strong> {{ job.location }}</div>
+    <div class="info-block"><strong>Job Type:</strong> {{ job.jobType | titlecase }}</div>
+    <div class="info-block"><strong>Salary:</strong> {{ job.salary | currency:'INR' }}</div>
+    <div class="info-block"><strong>Status:</strong> {{ job.status | titlecase }}</div>
+  </section>
+
+  <section class="job-description">
+    <h2>Description</h2>
+    <p>{{ job.jobDescription }}</p>
+  </section>
+
+  <section class="skills-required">
+    <h2>Skills Required</h2>
+    <p>{{ job.skillsRequired }}</p>
+  </section>
+
+  <section class="contact-details">
+    <h2>Company info:</h2>
+    <p *ngIf="job.companyLocation"><strong>Location:</strong> {{ job.companyLocation }}</p>
+    <p *ngIf="job.companyDescription"><strong>About:</strong> {{ job.companyDescription }}</p>
+  </section>
+
+  <div class="cta">
+    <button class="apply-button" (click)="apply()">Apply Now</button>
+  </div>
+</div>
+<app-footer></app-footer>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="container">
+        <div class="row min-vh-100 align-items-center">
+          
+          <!-- Left column: Login form -->
+          <div class="col-md-6 p-5">
+            <div class="login-container">
+              <h2><i class="fa-solid fa-circle-user"></i> Sign in</h2>
+      
+              <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                <label><i class="fa-solid fa-envelope"></i> Email</label>
+                <input type="email" formControlName="email" placeholder="Enter email" required class="form-control mb-3"/>
+      
+                <label><i class="fa-solid fa-lock"></i> Password</label>
+                <input type="password" formControlName="password" placeholder="Enter password" required class="form-control mb-3"/>
+      
+                <button type="submit" [disabled]="loginForm.invalid" class="btn w-100 mt-3">
+                  <i class="fa fa-sign-in-alt"></i> Login
+                </button>
+              </form>
+      
+              <p style="color: green;" *ngIf="message">{{message}}</p>
+              <p class="text-center mt-4">
+                Don't have an account?
+                <a routerLink="/register-as" class="text-primary fw-semibold text-decoration-none">Register here</a>
+              </p>
+
+              <p class="text-center mt-1">
+                <a id="forgotpassword" routerLink="/forget-password" class="text-primary fw-semibold text-decoration-none">Forgot Password?</a>
+              </p>
+              
+            </div>
+          </div>
+      
+          <!-- Right column: Image -->
+          <div class="col-md-6 d-none d-md-block text-center">
+            <img src="assets/undraw_login.svg" alt="Login illustration" class="img-fluid"/>
+          </div>
+          
+        </div>
+      </div>
+      
+</body>
+</html>

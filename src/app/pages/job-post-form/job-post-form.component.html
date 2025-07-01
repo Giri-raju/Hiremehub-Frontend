@@ -1,0 +1,120 @@
+<app-employer-header></app-employer-header>
+
+<div class="container mt-5 pt-3">
+  <div class="row align-items-center">
+    
+    <!-- Left column: Image -->
+    <div class="col-md-6 d-flex justify-content-center align-items-center">
+      <img src="../assets/undraw_postjob.svg" alt="Job illustration" class="h-100 w-100 object-fit-contain" />
+    </div>
+
+    <!-- Right column: Form -->
+    <div class="col-md-6">
+      <form (ngSubmit)="submitJob()" #jobForm="ngForm" class="profile-form">
+        <h2>Post a Job</h2>
+
+        <!-- Job Title -->
+        <label>Job Title</label>
+        <input
+          type="text"
+          name="jobTitle"
+          [(ngModel)]="job.jobTitle"
+          required
+          #jobTitle="ngModel"
+        />
+        <div *ngIf="jobTitle.invalid && jobTitle.touched" class="text-danger">
+          Job title is required.
+        </div>
+
+        <!-- Description -->
+        <label>Description</label>
+        <textarea
+          name="jobDescription"
+          [(ngModel)]="job.jobDescription"
+          required
+          #jobDescription="ngModel"
+        ></textarea>
+        <div *ngIf="jobDescription.invalid && jobDescription.touched" class="text-danger">
+          Job description is required.
+        </div>
+
+        <!-- Location -->
+        <label>Location</label>
+        <input
+          type="text"
+          name="location"
+          [(ngModel)]="job.location"
+          required
+          #location="ngModel"
+        />
+        <div *ngIf="location.invalid && location.touched" class="text-danger">
+          Location is required.
+        </div>
+
+        <!-- Salary -->
+        <label>Salary</label>
+        <input
+          type="number"
+          name="salary"
+          [(ngModel)]="job.salary"
+          required
+          min="1"
+          #salary="ngModel"
+        />
+        <div *ngIf="salary.invalid && salary.touched" class="text-danger">
+          Valid salary is required.
+        </div>
+
+        <!-- Skills Required -->
+        <label>Skills Required</label>
+        <textarea
+          name="skillsRequired"
+          [(ngModel)]="job.skillsRequired"
+          required
+          #skillsRequired="ngModel"
+        ></textarea>
+        <div *ngIf="skillsRequired.invalid && skillsRequired.touched" class="text-danger">
+          Please specify skills required.
+        </div>
+
+        <!-- Job Type -->
+        <label>Job Type</label>
+        <select
+          name="jobType"
+          [(ngModel)]="job.jobType"
+          required
+          #jobType="ngModel"
+        >
+          <option value="" disabled selected>Select job type</option>
+          <option value="full_time">Full Time</option>
+          <option value="part_time">Part Time</option>
+          <option value="contract">Contract</option>
+        </select>
+        <div *ngIf="jobType.invalid && jobType.touched" class="text-danger">
+          Select a job type.
+        </div>
+
+        <!-- Status -->
+        <label>Status</label>
+        <select
+          name="status"
+          [(ngModel)]="job.status"
+          required
+          #status="ngModel"
+        >
+          <option value="" disabled selected>Select status</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+        <div *ngIf="status.invalid && status.touched" class="text-danger">
+          Select a status.
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" [disabled]="!jobForm.valid">Post Job</button>
+      </form>
+    </div>
+
+  </div>
+</div>
+<app-footer></app-footer>

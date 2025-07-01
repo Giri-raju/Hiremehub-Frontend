@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <div class="row min-vh-100 align-items-center justify-content-center">
+          <!-- Image section -->
+          <div class="col-lg-4 d-none d-lg-block text-center">
+            <img src="assets/undraw_register.svg" alt="Employer illustration" class="img-fluid" style="max-width: 80%" />
+          </div>
+      
+          <!-- Form section -->
+          <div class="col-lg-8 col-md-8">
+            <div class="login-container">
+              <h2><i class="fa-solid fa-building"></i> Employer Sign Up</h2>
+      
+              <form [formGroup]="employerForm" (ngSubmit)="onSubmit()">
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label><i class="fa-solid fa-envelope"></i> Email</label>
+                    <input type="email" formControlName="email" class="form-control" />
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label><i class="fa-solid fa-lock"></i> Password</label>
+                    <input type="password" formControlName="password" class="form-control" />
+                  </div>
+                </div>
+      
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label><i class="fa-solid fa-industry"></i> Company Name</label>
+                    <input type="text" formControlName="companyName" class="form-control" />
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label><i class="fa-solid fa-person"></i> Contact Person</label>
+                    <input type="text" formControlName="contactPerson" class="form-control" />
+                  </div>
+                </div>
+      
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label><i class="fa-solid fa-location-dot"></i> Company Location</label>
+                    <input type="text" formControlName="companyLocation" class="form-control" />
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label><i class="fa-solid fa-phone"></i> Phone</label>
+                    <input type="text" formControlName="phone" class="form-control" />
+                  </div>
+                </div>
+      
+                <div class="mb-3">
+                  <label><i class="fa-solid fa-align-left"></i> Company Description</label>
+                  <textarea formControlName="companyDescription" class="form-control" rows="3"></textarea>
+                </div>
+      
+                <button
+                  type="submit"
+                  class="btn d-block mx-auto mt-3"
+                  style="width: 150px"
+                  [disabled]="employerForm.invalid"
+                >
+                  <i class="fa-solid fa-paper-plane"></i> Register
+                </button>
+              </form>
+      
+              <p class="text-center mt-4">
+                Already have an account?
+                <a routerLink="/login" class="text-primary fw-semibold text-decoration-none">Login here</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+</body>
+</html>

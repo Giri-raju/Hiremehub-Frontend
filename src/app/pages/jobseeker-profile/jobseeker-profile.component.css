@@ -1,0 +1,39 @@
+.job-seeker-profile {
+  background-color: var(--color-background);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 4rem 2rem;
+}
+
+.profile-value {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin-top: 0.2rem;
+}
+
+.explore-btn {
+  background-color: white;
+  color: #71C9CE;
+  font-weight: 600;
+  padding: 12px 28px;
+  border: 1px solid #71C9CE;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.explore-btn:hover {
+  background-color: #4BBFC6;
+  color: white;
+  transform: translateY(-2px);
+}
+
+
+.hero-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}

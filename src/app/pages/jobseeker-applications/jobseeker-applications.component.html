@@ -1,0 +1,17 @@
+<app-jobseeker-header></app-jobseeker-header>
+
+<!-- APPLICATION CARDS -->
+<div class="job-cards mt-5 ">
+  <div class="job-card" *ngFor="let app of applications">
+    <h3>{{ app.job?.jobTitle }}</h3>
+    <p><strong>Company:</strong> {{ app.job?.employer?.companyName }}</p>
+    <p><strong>Location:</strong> {{ app.job?.location }}</p>
+    <p><strong>Salary:</strong> {{ app.job?.salary | currency:'INR' }}</p>
+    <p><strong>Status:</strong> {{ app.status | titlecase }}</p>
+    <p><strong>Applied:</strong> {{ app.appliedDate | date:'mediumDate' }}</p>
+    <button [routerLink]="['/applications', app.applicationId]">View</button>
+
+
+  </div>
+</div>
+<app-footer></app-footer>

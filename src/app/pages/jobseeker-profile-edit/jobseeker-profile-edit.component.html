@@ -1,0 +1,71 @@
+<app-jobseeker-header></app-jobseeker-header>
+
+<div class="container-fluid gradient-bg min-vh-100 d-flex align-items-center mt-5 pt-4 pb-3">
+  <div class="row w-100">
+    <!-- Left half - Image -->
+    <div class="col-md-6 d-none d-md-flex justify-content-center align-items-center">
+      <img src="../../assets/undraw_editprofile.svg" class="img-fluid" alt="Profile Illustration" />
+    </div>
+
+    <!-- Right half - Glassy form -->
+    <div class="col-md-6 d-flex justify-content-center align-items-center">
+      <div *ngIf="loading" class="text-center mb-4">
+        <div class="spinner-border text-info" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+
+      <div class="profile-form glass-card profile-form-two-column w-100 mt-1" *ngIf="!loading">
+        <div class="profile-header">
+          <div class="profile-icon">
+            <i class="fas fa-user-circle fa-5x"></i>
+          </div>
+          <h2>Edit Profile</h2>
+        </div>
+
+        <form (ngSubmit)="updateProfile()" #profileForm="ngForm" class="form-grid">
+          <div class="form-column">
+            <div class="form-group">
+              <label for="userName">Name:</label>
+              <input type="text" id="userName" [(ngModel)]="profile.userName" name="userName" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone:</label>
+              <input type="text" id="phone" [(ngModel)]="profile.phone" name="phone" />
+            </div>
+
+            <div class="form-group">
+              <label for="location">Location:</label>
+              <input type="text" id="location" [(ngModel)]="profile.location" name="location" />
+            </div>
+          </div>
+
+          <div class="form-column">
+            <div class="form-group">
+              <label for="experienceYears">Experience (Years):</label>
+              <input type="number" id="experienceYears" [(ngModel)]="profile.experienceYears" name="experienceYears" />
+            </div>
+
+            <div class="form-group">
+              <label for="skills">Skills:</label>
+              <textarea id="skills" [(ngModel)]="profile.skills" name="skills" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="resume">Resume:</label>
+              <input type="file" id="resume" accept=".pdf,application/pdf" (change)="onFileChange($event)" />
+            </div>
+          </div>
+
+          <div class="form-group full-width mt-2 button-row">
+            <button type="button" class="btn-secondary me-2" (click)="goBack()"><i class="fa-solid fa-circle-arrow-left"></i> Back to Profile</button>
+            <button type="submit"><i class="fa-solid fa-pen-to-square"></i> Update Profile</button>
+          </div>          
+          
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>

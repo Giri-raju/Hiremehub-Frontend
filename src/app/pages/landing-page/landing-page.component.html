@@ -1,0 +1,51 @@
+<header class="home-header">
+    <nav class="navbar container-fluid d-flex justify-content-between align-items-center">
+      <a routerLink="/" class="brand d-flex align-items-center text-white text-decoration-none">
+        <i class="fas fa-briefcase fa-lg me-2"></i>
+        <span class="fs-4 fw-bold">HireMeHub</span>
+      </a>
+      <a routerLink="/login" class="btn btn-outline-light fw-semibold px-4 py-2">Log In</a>
+    </nav>
+  </header>
+  
+  <div class="job-seeker-home d-flex align-items-center min-vh-100">
+    <div class="container py-5">
+      <div class="row align-items-center">
+        
+        <!-- Left Column -->
+        <div class="col-lg-6 px-4 greeting-section">
+          <h1 class="fw-bold display-5 mb-4">
+            <i class="fas fa-user-plus fa-lg me-2" style="color: var(--color-text-primary);"></i>
+            Join <span class="brand-color" style="color: var(--color-primary);">HireMeHub</span>
+          </h1>
+  
+          <p class="lead mb-3">
+            Start your career journey with us. Whether you're a job seeker or an employer, we make hiring personal and purposeful.
+          </p>
+  
+          <p class="lead fw-semibold mb-4" style="color: var(--color-text-secondary);">
+            Choose your path below to <span style="color: var(--color-primary); font-weight: 600;">register and create your free account.</span>
+          </p>
+  
+          <div class="d-flex flex-wrap gap-3 mb-3">
+            <a routerLink="/register-jobseeker" class="btn btn-lg btn-primary">
+              <i class="fas fa-user me-2"></i> Job Seeker
+            </a>
+            <a routerLink="/register-employer" class="btn btn-lg btn-secondary">
+              <i class="fas fa-briefcase me-2"></i> Employer
+            </a>
+          </div>
+        </div>
+  
+        <!-- Right Column: Image -->
+        <div class="col-lg-6 d-flex justify-content-center">
+          <img src="../../assets/undraw_landing.svg"
+               alt="Career search illustration"
+               class="img-fluid hero-image"
+               style="max-height: 380px;" />
+        </div>
+  
+      </div>
+    </div>
+  </div>
+  <app-footer></app-footer>

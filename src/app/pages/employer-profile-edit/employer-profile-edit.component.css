@@ -1,0 +1,116 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Background gradient */
+.gradient-bg {
+  background-color: var(--color-background);
+}
+
+/* Glassy effect card */
+.glass-card {
+  background: #aaeff3;
+  border: 2px solid black;
+  border-radius: 16px;
+  padding: 30px;
+  width: 90%;
+  max-width: 550px;
+}
+
+/* Form Layout */
+.profile-form h2 {
+  text-align: center;
+  color: #2daab6;
+  margin-bottom: 20px;
+}
+
+.profile-form label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+  color: black;
+}
+
+.profile-form input,
+.profile-form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #A6E3E9;
+  border-radius: 6px;
+  background-color: whitesmoke;
+  font-size: 14px;
+}
+
+/* Submit Button */
+.profile-form button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  background-color: #71C9CE;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.profile-form button:hover {
+  background-color: #ffffff;
+  color: #71C9CE;
+  transform: translateY(-2px);
+}
+
+/* Two-column responsive layout */
+.profile-form-two-column .form-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.form-column {
+  flex: 1;
+  min-width: 250px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* Header section */
+.profile-header {
+  text-align: center;
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-icon {
+  background-color: #71C9CE;
+  border-radius: 50%;
+  padding: 20px 30px;
+  display: inline-block;
+}
+
+.profile-icon i {
+  font-size: 64px;
+  color: #E3FDFD;
+}
+
+/* Button row layout */
+.button-row {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.button-row button {
+  flex: 1 1 auto;
+  max-width: 220px;
+}

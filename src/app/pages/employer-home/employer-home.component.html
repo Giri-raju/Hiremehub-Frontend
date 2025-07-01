@@ -1,0 +1,35 @@
+<app-employer-header></app-employer-header>
+
+<div class="employer-home d-flex align-items-center min-vh-100">
+  <div class="container py-5">
+    <div class="row align-items-center">
+      
+      <!-- Left Side: Greeting -->
+      <div class="col-lg-7 mb-5 mb-lg-0 px-4 greeting-section">
+        <h1 class="fw-bold mb-3">
+          <i class="fas fa-building me-2"></i>
+          Welcome, <span class="user-name">{{ userName }}</span>
+        </h1>
+        <h2 class="headline mb-3">
+          Find exceptional talent with <strong>HireMeHub</strong>.
+        </h2>
+        <p class="description mb-3">
+          Post jobs, manage applicants, and discover top candidates effortlessly.
+        </p>
+        
+        <a routerLink="//job-post" class="btn explore-btn mt-2">
+          <i class="fas fa-briefcase me-2"></i> Post a Job
+        </a>
+      </div>
+
+      <!-- Right Side: Illustration -->
+      <div class="col-lg-5 d-flex justify-content-center">
+        <img src="../../assets/undraw_employer_home.svg"
+             alt="Employer dashboard illustration"
+             class="img-fluid rounded-3 hero-image" />
+      </div>
+
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>

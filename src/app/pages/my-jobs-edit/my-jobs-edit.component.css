@@ -1,0 +1,52 @@
+.profile-form {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: #CBF1F5;
+    border: 2px solid #A6E3E9;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(31, 164, 171, 0.2);
+  }
+  
+  .profile-form h2 {
+    text-align: center;
+    color: #2daab6;
+    margin-bottom: 20px;
+  }
+  
+  .profile-form label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+    color: black;
+  }
+  
+  .profile-form input,
+  .profile-form textarea,
+  .profile-form select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #A6E3E9;
+    border-radius: 6px;
+    background-color: whitesmoke;
+    font-size: 14px;
+  }
+  
+  .profile-form button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background-color: #71C9CE;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .profile-form button:hover {
+    background-color: #5bb3b8;
+  }
+  

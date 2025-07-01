@@ -1,0 +1,60 @@
+<app-jobseeker-header></app-jobseeker-header>
+
+<div class="job-seeker-profile d-flex align-items-center min-vh-100">
+  <div class="container py-5">
+    <div class="row align-items-center">
+
+      <!-- Left Section: Profile Info -->
+      <div class="col-lg-7 mb-5 mb-lg-0 px-4">
+        <div class="text-start mb-4 ">
+          <i class="fas fa-user-circle fa-4x" style="color: #71C9CE;"></i>
+          <h2 class="mt-3 fw-bold text-accent">My Profile</h2>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-4">
+            <label class="fw-semibold text-secondary">User Name</label>
+            <p class="profile-value">{{ profile.userName }}</p>
+          </div>
+
+          <div class="col-md-6 mb-4">
+            <label class="fw-semibold text-secondary">Phone</label>
+            <p class="profile-value">{{ profile.phone }}</p>
+          </div>
+
+          <div class="col-md-6 mb-4">
+            <label class="fw-semibold text-secondary">Location</label>
+            <p class="profile-value">{{ profile.location }}</p>
+          </div>
+
+          <div class="col-md-6 mb-4">
+            <label class="fw-semibold text-secondary">Experience</label>
+            <p class="profile-value">{{ profile.experienceYears }} yrs</p>
+          </div>
+
+          <div class="col-12 mb-4">
+            <label class="fw-semibold text-secondary">Skills</label>
+            <p class="profile-value">{{ profile.skills }}</p>
+          </div>
+        </div>
+
+        <div class="text-start">
+          <button class="btn explore-btn" (click)="goToEdit()">
+            <i class="fas fa-edit me-2"></i>Edit Profile
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Section: Illustration -->
+      <div class="col-lg-5 d-flex justify-content-center">
+        <img
+          src="../../assets/undraw_profile1.svg"
+          alt="Profile Illustration"
+          class="img-fluid rounded-3 hero-image"
+        />
+      </div>
+
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>

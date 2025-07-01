@@ -1,0 +1,58 @@
+.employer-home {
+  background-color: var(--color-background);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 5.5rem 2rem 4rem;
+}
+
+.greeting-section {
+  color: var(--color-text-primary);
+}
+
+.greeting-section h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+}
+
+.greeting-section .user-name {
+  color: var(--color-primary);
+}
+
+.greeting-section .headline {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 1.3rem;
+}
+
+.greeting-section .description {
+  font-size: 1.3rem;
+  color: var(--color-text-primary);
+  line-height: 1.8;
+  margin-bottom: 1.75rem;
+}
+
+.explore-btn {
+  background-color: #71C9CE;
+  color: white;
+  font-weight: 600;
+  padding: 16px 36px;
+  border-radius: 6px;
+  font-size: 1.25rem;
+  border: none;
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease, transform 0.2s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.explore-btn:hover {
+  background-color: #ffffff;
+  color: #71C9CE;
+  transform: translateY(-1px); 
+  box-shadow: 5px 10px 15px rgba(0, 0, 0, 0.15);
+}
+
+.hero-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}

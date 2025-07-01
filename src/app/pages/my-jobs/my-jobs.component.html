@@ -1,0 +1,28 @@
+<app-employer-header></app-employer-header>
+<div class="jobpost-comtainer mt-5 pt-1">
+  <div class="container mt-5 pb-5">
+    <h2 class="mb-3 fw-bold">My Posted Jobs</h2>
+
+    <div *ngFor="let job of jobs" class="card mb-3">
+      <div class="card-body">
+        <h3>{{ job.jobTitle }}</h3>
+        <p>{{ job.jobDescription }}</p>
+        <p><strong>Location:</strong> {{ job.location }}</p>
+        <p><strong>Salary:</strong> ₹{{ job.salary }}</p>
+        <p><strong>Status:</strong> {{ job.status }}</p>
+
+        <!-- Action Buttons -->
+        <button class="btn btn-primary me-2" [routerLink]="['/edit-my-job', job.jobId]">
+          Edit
+        </button>
+        <button class="btn btn-danger me-2" (click)="deleteJob(job.jobId)">
+          Delete
+        </button>
+        <button class="btn btn-secondary" [routerLink]="['/job-applications', job.jobId]">
+          View Applications
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="container">
+      <div class="row min-vh-100 align-items-center justify-content-center">
+        <!-- Left-side Image -->
+        <div class="col-lg-4 d-none d-lg-block text-center">
+          <img
+            src="assets/undraw_coding_joxb.svg"
+            alt="Register illustration"
+            class="img-fluid"
+            style="max-width: 80%"
+          />
+        </div>
+
+        <!-- Registration Form -->
+        <div class="col-lg-8 col-md-8">
+          <div class="login-container">
+            <h2><i class="fa-solid fa-user-plus"></i> Jobseeker Sign Up</h2>
+
+            <form
+              [formGroup]="registerForm"
+              (ngSubmit)="onSubmit()"
+              enctype="multipart/form-data"
+            >
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label><i class="fa-solid fa-envelope"></i> Email</label>
+                  <input
+                    type="email"
+                    formControlName="email"
+                    class="form-control"
+                    required
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label><i class="fa-solid fa-lock"></i> Password</label>
+                  <input
+                    type="password"
+                    formControlName="password"
+                    class="form-control"
+                    aria-describedby="passwordHelpBlock"
+                    required
+                  />
+                  <div
+                    class="col-12 mb-2 ps-3 text-muted small"
+                    id="passwordHelpBlock"
+                  >
+                    Use a strong password
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label><i class="fa-solid fa-user"></i> Full Name</label>
+                  <input
+                    type="text"
+                    formControlName="userName"
+                    class="form-control"
+                    required
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label><i class="fa-solid fa-phone"></i> Phone</label>
+                  <input
+                    type="text"
+                    formControlName="phone"
+                    class="form-control"
+                  />
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label
+                    ><i class="fa-solid fa-location-dot"></i> Location</label
+                  >
+                  <input
+                    type="text"
+                    formControlName="location"
+                    class="form-control"
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label><i class="fa-solid fa-code"></i> Skills</label>
+                  <input
+                    type="text"
+                    formControlName="skills"
+                    class="form-control"
+                  />
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label
+                    ><i class="fa-solid fa-briefcase"></i> Experience
+                    (Years)</label
+                  >
+                  <input
+                    type="number"
+                    formControlName="experienceYears"
+                    class="form-control"
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label
+                    ><i class="fa-solid fa-file-pdf"></i> Resume (PDF)</label
+                  >
+                  <input
+                    type="file"
+                    (change)="onFileChange($event)"
+                    accept=".pdf"
+                    class="form-control"
+                    required
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                class="btn d-block mx-auto mt-3"
+                style="width: 150px"
+                [disabled]="registerForm.invalid"
+              >
+                <i class="fa fa-sign-in-alt"></i> Register
+              </button>
+            </form>
+
+            <p class="text-center mt-4">
+              Already have an account?
+              <a
+                routerLink="/login"
+                class="text-primary fw-semibold text-decoration-none"
+                >Login here</a
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

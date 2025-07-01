@@ -1,0 +1,40 @@
+<app-jobseeker-header></app-jobseeker-header>
+<div class="jobsearch mt-5 pt-1">
+<!-- SEARCH INPUT -->
+<div class="search-container mt-5 pt-4">
+  <input [(ngModel)]="keyword" placeholder="Search jobs..." />
+  <button (click)="search()">Search</button>
+</div>
+
+<!-- JOB LISTINGS -->
+<div class="job-cards">
+  <div class="job-card" *ngFor="let job of jobs">
+    <p><strong>{{ job.jobTitle }}</strong></p>
+    <p><strong>Company:</strong> {{ job.companyName }}</p>
+    <p><strong>Location:</strong> {{ job.location }}</p>
+    <p><strong>Salary:</strong> {{ job.salary | currency:'INR':'symbol':'1.0-0' }}</p>
+    <p><strong>Type:</strong> {{ job.jobType | titlecase }}</p>
+    <button [routerLink]="['/job-details', job.jobId]">View</button>
+  </div>
+</div>
+
+<!-- PAGINATION CONTROLS -->
+<div class="pagination" *ngIf="totalPages > 1">
+  <button class="nav-btn" [disabled]="page === 0" (click)="goToPage(page - 1)">
+    « Prev
+  </button>
+  <button
+    class="page-btn"
+    *ngFor="let p of [].constructor(totalPages); let i = index"
+    (click)="goToPage(i)"
+    [class.active]="i === page"
+  >
+    {{ i + 1 }}
+  </button>
+  <button class="nav-btn" [disabled]="page >= totalPages - 1" (click)="goToPage(page + 1)">
+    Next »
+  </button>
+</div>
+<app-footer></app-footer>
+</div>
+

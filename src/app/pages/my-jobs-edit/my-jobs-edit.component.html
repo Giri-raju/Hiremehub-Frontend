@@ -1,0 +1,42 @@
+<app-employer-header></app-employer-header>
+<div class="container mt-5 pt-2" *ngIf="job">
+  <form (ngSubmit)="updateJob()" #editForm="ngForm" class="profile-form">
+    <h2>Edit Job</h2>
+
+    <label>Job Title</label>
+    <input type="text" [(ngModel)]="job.jobTitle" name="jobTitle" required />
+
+    <label>Description</label>
+    <textarea [(ngModel)]="job.jobDescription" name="jobDescription" required></textarea>
+
+    <label>Location</label>
+    <input type="text" [(ngModel)]="job.location" name="location" />
+
+    <label>Salary</label>
+    <input type="number" [(ngModel)]="job.salary" name="salary" />
+
+    <label>Skills Required</label>
+    <textarea [(ngModel)]="job.skillsRequired" name="skillsRequired"></textarea>
+
+    <label>Job Type</label>
+    <select [(ngModel)]="job.jobType" name="jobType">
+      <option value="full_time">Full Time</option>
+      <option value="part_time">Part Time</option>
+      <option value="contract">Contract</option>
+    </select>
+
+    <label>Status</label>
+    <select [(ngModel)]="job.status" name="status">
+      <option value="active">Active</option>
+      <option value="inactive">Inactive</option>
+    </select>
+
+    <button type="submit">Update Job</button>
+  </form>
+
+  <!-- 🔙 Back Button -->
+  <div class="text-center mb-3">
+    <button class="btn btn-secondary" routerLink="/employer-jobs"><i class="fa-solid fa-arrow-left"></i> Back to My Jobs</button>
+  </div>
+</div>
+<app-footer></app-footer>

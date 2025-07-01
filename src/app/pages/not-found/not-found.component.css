@@ -1,0 +1,24 @@
+.not-found-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  text-align: center;
+  padding: 20px;
+  background-color: #fff;
+}
+
+.not-found-image {
+  max-width: 600px;
+  width: 80%;
+  height: auto;
+  margin-bottom: 20px;
+}
+
+.not-found-text {
+  color: red;
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}

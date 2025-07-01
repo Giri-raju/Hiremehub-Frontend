@@ -1,0 +1,57 @@
+<app-jobseeker-header></app-jobseeker-header>
+<div class="job-detail" *ngIf="application?.job">
+  <div class="job-header">
+    <h1 class="job-title">
+      <i class="fas fa-briefcase me-2"></i> {{ application.job.jobTitle }}
+    </h1>
+    <p class="company-name">
+      <i class="fas fa-building me-2"></i> {{ application.job.employer.companyName }}
+    </p>
+    <p class="posted-date">
+      <i class="fas fa-calendar-alt me-2"></i> Posted on {{ application.job.postedDate | date: 'longDate' }}
+    </p>
+  </div>
+
+  <div class="job-summary">
+    <div class="info-block">
+      <i class="fas fa-map-marker-alt me-2"></i> Location: {{ application.job.location }}
+    </div>
+    <div class="info-block">
+      <i class="fas fa-money-bill me-2"></i> Salary: {{ application.job.salary | currency:'INR':'symbol-narrow' }}
+    </div>
+    <div class="info-block">
+      <i class="fas fa-briefcase me-2"></i> Job Type: {{ application.job.jobType | titlecase }}
+    </div>
+    <div class="info-block">
+      <i class="fas fa-hourglass-start me-2"></i> Applied On: {{ application.appliedDate | date:'longDate' }}
+    </div>
+    <div class="info-block">
+      <i class="fas fa-toggle-on me-2"></i> Application Status:
+      <span class="status-badge"
+            [ngClass]="{
+              'pending': application.status === 'pending',
+              'accepted': application.status === 'accepted',
+              'rejected': application.status === 'rejected'
+            }">
+        {{ application.status | titlecase }}
+      </span>
+    </div>
+  </div>
+
+  <div class="job-description">
+    <h2><i class="fas fa-info-circle me-2"></i> Job Description</h2>
+    <p>{{ application.job.jobDescription }}</p>
+  </div>
+
+  <div class="skills-required">
+    <h2><i class="fas fa-tools me-2"></i> Skills Required</h2>
+    <p>{{ application.job.skillsRequired }}</p>
+  </div>
+
+  <div class="cta">
+    <button class="apply-button" routerLink="/jobseeker-applications">
+      <i class="fas fa-arrow-left me-2"></i> Back to My Applications
+    </button>
+  </div>
+</div>
+<app-footer></app-footer>

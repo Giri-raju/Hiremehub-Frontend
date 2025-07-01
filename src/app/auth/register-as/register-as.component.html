@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <div class="row min-vh-100 align-items-center justify-content-center">
+          <div class="col-lg-4 d-none d-lg-block text-center">
+            <img src="assets/undraw_register-as.svg" alt="Registration" class="img-fluid" style="max-width: 80%" />
+          </div>
+      
+          <div class="col-lg-8 col-md-8">
+            <div class="login-container">
+              <h2><i class="fa-solid fa-right-to-bracket"></i> Register Now</h2>
+      
+              <div class="d-flex flex-column gap-3 mt-4 text-center">
+                <button class="btn" style="width: 200px; margin: 0 auto;" (click)="navigateTo('register-jobseeker')">
+                  <i class="fa-solid fa-user"></i> Register as Jobseeker
+                </button>
+      
+                <button class="btn" style="width: 200px; margin: 0 auto;" (click)="navigateTo('register-employer')">
+                  <i class="fa-solid fa-building"></i> Register as Employer
+                </button>
+              </div>
+      
+              <p class="text-center mt-4">
+                Already have an account?
+                <a routerLink="/login" class="text-primary fw-semibold text-decoration-none">Login here</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+</body>
+</html>
