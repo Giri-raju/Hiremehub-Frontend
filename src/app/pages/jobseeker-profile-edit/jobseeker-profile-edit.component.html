@@ -2,12 +2,13 @@
 
 <div class="container-fluid gradient-bg min-vh-100 d-flex align-items-center mt-5 pt-4 pb-3">
   <div class="row w-100">
-    <!-- Left half - Image -->
+
+    <!-- Left Section: Illustration -->
     <div class="col-md-6 d-none d-md-flex justify-content-center align-items-center">
       <img src="../../assets/undraw_editprofile.svg" class="img-fluid" alt="Profile Illustration" />
     </div>
 
-    <!-- Right half - Glassy form -->
+    <!-- Right Section: Form -->
     <div class="col-md-6 d-flex justify-content-center align-items-center">
       <div *ngIf="loading" class="text-center mb-4">
         <div class="spinner-border text-info" role="status">
@@ -23,49 +24,112 @@
           <h2>Edit Profile</h2>
         </div>
 
-        <form (ngSubmit)="updateProfile()" #profileForm="ngForm" class="form-grid">
+        <form [formGroup]="editJobseekerForm" (ngSubmit)="updateProfile()" class="form-grid" novalidate>
+
           <div class="form-column">
+
             <div class="form-group">
               <label for="userName">Name:</label>
-              <input type="text" id="userName" [(ngModel)]="profile.userName" name="userName" required />
+              <input
+                type="text"
+                id="userName"
+                formControlName="userName"
+                class="form-control"
+                maxlength="20"
+                minlength="4"
+              />
+              <div *ngIf="editJobseekerForm.get('userName')?.invalid && editJobseekerForm.get('userName')?.touched"
+                   class="text-danger small">
+                Name is required(min length 4).
+              </div>
             </div>
 
             <div class="form-group">
               <label for="phone">Phone:</label>
-              <input type="text" id="phone" [(ngModel)]="profile.phone" name="phone" />
+              <input
+                type="text"
+                id="phone"
+                formControlName="phone"
+                class="form-control"
+                minlength="10"
+                maxlength="10"
+              />
+              <div *ngIf="editJobseekerForm.get('phone')?.invalid && editJobseekerForm.get('phone')?.touched"
+                   class="text-danger small">
+                Phone must be a 10-digit number.
+              </div>
             </div>
 
             <div class="form-group">
               <label for="location">Location:</label>
-              <input type="text" id="location" [(ngModel)]="profile.location" name="location" />
+              <input
+                type="text"
+                id="location"
+                formControlName="location"
+                class="form-control"
+                minlength="3"
+                maxlength="15"
+              />
+              <div *ngIf="editJobseekerForm.get('location')?.invalid && editJobseekerForm.get('location')?.touched"
+                   class="text-danger small">
+                Location is required(min length 3).
+              </div>
             </div>
+
           </div>
 
           <div class="form-column">
+
             <div class="form-group">
               <label for="experienceYears">Experience (Years):</label>
-              <input type="number" id="experienceYears" [(ngModel)]="profile.experienceYears" name="experienceYears" />
+              <input
+                type="number"
+                id="experienceYears"
+                formControlName="experienceYears"
+                min="0"
+                max="40"
+                class="form-control"
+              />
+              <div *ngIf="editJobseekerForm.get('experienceYears')?.invalid && editJobseekerForm.get('experienceYears')?.touched"
+                   class="text-danger small">
+                Experience must be a non-negative number.
+              </div>
             </div>
 
             <div class="form-group">
               <label for="skills">Skills:</label>
-              <textarea id="skills" [(ngModel)]="profile.skills" name="skills" rows="3"></textarea>
+              <textarea
+                id="skills"
+                formControlName="skills"
+                rows="3"
+                class="form-control"
+              ></textarea>
+              <div *ngIf="editJobseekerForm.get('skills')?.invalid && editJobseekerForm.get('skills')?.touched"
+                   class="text-danger small">
+                Skills are required.
+              </div>
             </div>
 
             <div class="form-group">
               <label for="resume">Resume:</label>
-              <input type="file" id="resume" accept=".pdf,application/pdf" (change)="onFileChange($event)" />
+              <input type="file" id="resume" (change)="onFileChange($event)" class="form-control" />
             </div>
+
           </div>
 
           <div class="form-group full-width mt-2 button-row">
-            <button type="button" class="btn-secondary me-2" (click)="goBack()"><i class="fa-solid fa-circle-arrow-left"></i> Back to Profile</button>
-            <button type="submit"><i class="fa-solid fa-pen-to-square"></i> Update Profile</button>
-          </div>          
-          
+            <button type="button" class="btn-secondary me-2" (click)="goBack()">
+              <i class="fa-solid fa-circle-arrow-left"></i> Back
+            </button>
+            <button type="submit" [disabled]="editJobseekerForm.invalid">
+              <i class="fa-solid fa-pen-to-square"></i> Update
+            </button>
+          </div>
+
         </form>
       </div>
     </div>
   </div>
 </div>
+
 <app-footer></app-footer>

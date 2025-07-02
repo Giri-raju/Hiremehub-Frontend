@@ -8,12 +8,16 @@ import { ApplicationService } from 'src/app/services/application.service';
   templateUrl: './job-detail.component.html',
   styleUrls: ['./job-detail.component.css']
 })
+
 export class JobDetailComponent implements OnInit {
   job: any;
+  hasApplied = false;
 
-  constructor(private route: ActivatedRoute,
+  constructor(
+    private route: ActivatedRoute,
     private jobSearchService: JobSearchService,
-    private appService: ApplicationService) {}
+    private appService: ApplicationService
+  ) {}
 
   ngOnInit(): void {
     const id = +this.route.snapshot.paramMap.get('id')!;
@@ -22,24 +26,27 @@ export class JobDetailComponent implements OnInit {
       error: err => console.error('Failed to load job:', err)
     });
   }
+
   apply(): void {
     const userDetailsString = localStorage.getItem('userDetails');
     if (!userDetailsString) {
       alert('Please log in first');
       return;
     }
-  
+
     const userId = JSON.parse(userDetailsString).userId;
     this.appService.getSeekerIdByUserId(userId).subscribe({
       next: seekerId => {
-        console.log(seekerId);
         this.appService.applyToJob(this.job.jobId, seekerId).subscribe({
-          next: () => alert('Application submitted successfully!'),
-          error: err => alert('Failed to apply: ' + err.error.message || 'Unknown error')
+          next: () => {
+            alert('Application submitted successfully!');
+            this.hasApplied = true;  // ✅ Set flag to true
+          },
+          error: err => alert('Failed to apply: ' + (err.error.message || 'Unknown error'))
         });
       },
       error: err => alert('Could not identify job seeker.')
     });
   }
-  
 }
+

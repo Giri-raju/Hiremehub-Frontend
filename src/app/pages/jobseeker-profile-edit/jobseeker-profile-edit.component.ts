@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { JobseekerService, JobSeekerProfile } from 'src/app/services/jobseeker.service';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 
 @Component({
@@ -8,12 +9,12 @@ import { Router } from '@angular/router';
   styleUrls: ['./jobseeker-profile-edit.component.css']
 })
 export class JobseekerProfileEditComponent implements OnInit {
-  profile!: JobSeekerProfile;
+  editJobseekerForm!: FormGroup;
   resumeFile: File | null = null;
   loading = false;
   userId: number = 0;
 
-  constructor(private jobseekerService: JobseekerService,private router:Router) {}
+  constructor(private fb: FormBuilder, private jobseekerService: JobseekerService, private router: Router) {}
 
   ngOnInit(): void {
     const userDetailsString = localStorage.getItem('userDetails');
@@ -32,7 +33,13 @@ export class JobseekerProfileEditComponent implements OnInit {
     this.loading = true;
     this.jobseekerService.getJobSeekerProfile(this.userId).subscribe({
       next: (data) => {
-        this.profile = data;
+        this.editJobseekerForm = this.fb.group({
+          userName: [data.userName, Validators.required],
+          phone: [data.phone, [Validators.required, Validators.pattern('^[0-9]{10}$')]],
+          location: [data.location, Validators.required],
+          skills: [data.skills, Validators.required],
+          experienceYears: [data.experienceYears, [Validators.required, Validators.min(0)]]
+        });
         this.loading = false;
       },
       error: (err) => {
@@ -47,20 +54,29 @@ export class JobseekerProfileEditComponent implements OnInit {
   }
 
   updateProfile(): void {
+    this.editJobseekerForm.markAllAsTouched();  // ← This does the trick
+    console.log(this.editJobseekerForm.value, this.editJobseekerForm.invalid);
+    if (this.editJobseekerForm.invalid) {
+      
+      alert('Please enter valid details!');
+      return;
+    }
+  
     const formData = new FormData();
-    formData.append('userName', this.profile.userName);
-    formData.append('phone', this.profile.phone);
-    formData.append('location', this.profile.location);
-    formData.append('skills', this.profile.skills);
-    formData.append('experienceYears', this.profile.experienceYears.toString());
+    const formValue = this.editJobseekerForm.value;
+  
+    formData.append('userName', formValue.userName);
+    formData.append('phone', formValue.phone);
+    formData.append('location', formValue.location);
+    formData.append('skills', formValue.skills);
+    formData.append('experienceYears', formValue.experienceYears.toString());
     if (this.resumeFile) {
       formData.append('resumeFile', this.resumeFile);
     }
-
+  
     this.jobseekerService.updateJobSeekerProfile(this.userId, formData).subscribe({
       next: () => {
         alert('Profile updated successfully!');
-        // this.fetchProfile(); // Refresh data
         this.router.navigate(['/jobseeker-profile']);
       },
       error: (err) => {
@@ -69,6 +85,7 @@ export class JobseekerProfileEditComponent implements OnInit {
       }
     });
   }
+  
 
   goBack(): void {
     this.router.navigate(['/jobseeker-profile']);

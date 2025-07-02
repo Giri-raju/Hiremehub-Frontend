@@ -1,6 +1,14 @@
 <app-jobseeker-header></app-jobseeker-header>
 
-<div class="job-seeker-profile d-flex align-items-center min-vh-100">
+<!-- Spinner shown while loading -->
+<div *ngIf="loading" class="d-flex justify-content-center align-items-center min-vh-100">
+  <div class="spinner-border text-info" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</div>
+
+<!-- Main content shown after loading is done and profile is available -->
+<div class="job-seeker-profile d-flex align-items-center min-vh-100" *ngIf="!loading && profile">
   <div class="container py-5">
     <div class="row align-items-center">
 
@@ -57,4 +65,5 @@
     </div>
   </div>
 </div>
+
 <app-footer></app-footer>

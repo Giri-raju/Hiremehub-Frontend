@@ -1,6 +1,14 @@
 <app-employer-header></app-employer-header>
 
-<div class="employer-profile d-flex align-items-center min-vh-100">
+<!-- Show spinner while loading -->
+<div *ngIf="loading" class="d-flex justify-content-center align-items-center min-vh-100">
+  <div class="spinner-border text-info" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</div>
+
+<!-- Display profile after data is fetched -->
+<div class="employer-profile d-flex align-items-center min-vh-100" *ngIf="!loading && profile">
   <div class="container py-5">
     <div class="row align-items-center">
 
@@ -57,4 +65,5 @@
     </div>
   </div>
 </div>
+
 <app-footer></app-footer>

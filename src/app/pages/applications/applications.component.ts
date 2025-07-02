@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ApplicationService } from 'src/app/services/application.service';
 import { Application } from 'src/app/models/application';
+import { ResumedownloadService } from 'src/app/services/resumedownload.service';
 
 @Component({
   selector: 'app-applications',
@@ -14,20 +15,17 @@ export class ApplicationsComponent implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private service: ApplicationService
+    private service: ApplicationService,
+    private resumeService: ResumedownloadService
   ) {}
 
   ngOnInit(): void {
     const jobIdParam: string | null = this.route.snapshot.paramMap.get('jobId');
-    console.log('Route param:', jobIdParam);
-
     if (jobIdParam !== null) {
       this.jobId = Number(jobIdParam);
-      console.log('Parsed jobId:', this.jobId);
 
       this.service.getApplicationsByJobId(this.jobId).subscribe({
         next: (data: Application[]) => {
-          console.log('Applications received:', data);
           this.applications = data;
         },
         error: (err: any) => {
@@ -41,11 +39,22 @@ export class ApplicationsComponent implements OnInit {
 
   updateStatus(applicationId: number, status: string): void {
     this.service.updateApplicationStatus(applicationId, status).subscribe({
-      next: () => {
-        window.location.reload();
+      next: () => window.location.reload(),
+      error: () => window.location.reload()
+    });
+  }
+
+  downloadResume(seekerId: number, seekerName: string): void {
+    const sanitizedFileName = seekerName.trim().replace(/\s+/g, '_').replace(/[^a-zA-Z0-9_]/g, '');
+    const filename = `resume_${sanitizedFileName}.pdf`;
+  
+    this.resumeService.getResume(seekerId).subscribe({
+      next: (blob) => {
+        this.resumeService.triggerDownload(blob, filename);
       },
       error: (err) => {
-        window.location.reload();
+        console.error('Resume download failed:', err);
+        alert('Unable to download resume.');
       }
     });
   }
