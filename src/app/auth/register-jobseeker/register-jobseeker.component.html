@@ -3,11 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Jobseeker Sign Up</title>
   </head>
   <body>
     <div class="container">
       <div class="row min-vh-100 align-items-center justify-content-center">
+        
         <!-- Left-side Image -->
         <div class="col-lg-4 d-none d-lg-block text-center">
           <img
@@ -37,7 +38,17 @@
                     class="form-control"
                     required
                   />
+                  <div
+                    *ngIf="
+                      registerForm.get('email')?.touched &&
+                      registerForm.get('email')?.invalid
+                    "
+                    class="text-danger small"
+                  >
+                    Enter a valid email address.
+                  </div>
                 </div>
+
                 <div class="col-md-6 mb-3">
                   <label><i class="fa-solid fa-lock"></i> Password</label>
                   <input
@@ -48,10 +59,19 @@
                     required
                   />
                   <div
-                    class="col-12 mb-2 ps-3 text-muted small"
                     id="passwordHelpBlock"
+                    class="col-12 mb-2 ps-3 text-muted small"
                   >
-                    Use a strong password
+                    Must be 6–15 characters with upper, lower, digit & special character.
+                  </div>
+                  <div
+                    *ngIf="
+                      registerForm.get('password')?.touched &&
+                      registerForm.get('password')?.invalid
+                    "
+                    class="text-danger small"
+                  >
+                    Password does not meet complexity requirements.
                   </div>
                 </div>
               </div>
@@ -65,7 +85,17 @@
                     class="form-control"
                     required
                   />
+                  <div
+                    *ngIf="
+                      registerForm.get('userName')?.touched &&
+                      registerForm.get('userName')?.invalid
+                    "
+                    class="text-danger small"
+                  >
+                    Full Name is required.
+                  </div>
                 </div>
+
                 <div class="col-md-6 mb-3">
                   <label><i class="fa-solid fa-phone"></i> Phone</label>
                   <input
@@ -73,20 +103,37 @@
                     formControlName="phone"
                     class="form-control"
                   />
+                  <div
+                    *ngIf="
+                      registerForm.get('phone')?.touched &&
+                      registerForm.get('phone')?.invalid
+                    "
+                    class="text-danger small"
+                  >
+                    Phone must be exactly 10 digits.
+                  </div>
                 </div>
               </div>
 
               <div class="row">
                 <div class="col-md-6 mb-3">
-                  <label
-                    ><i class="fa-solid fa-location-dot"></i> Location</label
-                  >
+                  <label><i class="fa-solid fa-location-dot"></i> Location</label>
                   <input
                     type="text"
                     formControlName="location"
                     class="form-control"
                   />
+                  <div
+                    *ngIf="
+                      registerForm.get('location')?.touched &&
+                      registerForm.get('location')?.invalid
+                    "
+                    class="text-danger small"
+                  >
+                    Location is required.
+                  </div>
                 </div>
+
                 <div class="col-md-6 mb-3">
                   <label><i class="fa-solid fa-code"></i> Skills</label>
                   <input
@@ -94,25 +141,39 @@
                     formControlName="skills"
                     class="form-control"
                   />
+                  <div
+                    *ngIf="
+                      registerForm.get('skills')?.touched &&
+                      registerForm.get('skills')?.invalid
+                    "
+                    class="text-danger small"
+                  >
+                    Skills are required.
+                  </div>
                 </div>
               </div>
 
               <div class="row">
                 <div class="col-md-6 mb-3">
-                  <label
-                    ><i class="fa-solid fa-briefcase"></i> Experience
-                    (Years)</label
-                  >
+                  <label><i class="fa-solid fa-briefcase"></i> Experience (Years)</label>
                   <input
                     type="number"
                     formControlName="experienceYears"
                     class="form-control"
                   />
-                </div>
-                <div class="col-md-6 mb-3">
-                  <label
-                    ><i class="fa-regular fa-file"></i> Resume (PDF)</label
+                  <div
+                    *ngIf="
+                      registerForm.get('experienceYears')?.touched &&
+                      registerForm.get('experienceYears')?.invalid
+                    "
+                    class="text-danger small"
                   >
+                    Experience must be 0 or more.
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label><i class="fa-regular fa-file"></i> Resume (PDF)</label>
                   <input
                     type="file"
                     (change)="onFileChange($event)"
@@ -120,6 +181,12 @@
                     class="form-control"
                     required
                   />
+                  <div
+                    *ngIf="!resumeFile && registerForm.touched"
+                    class="text-danger small"
+                  >
+                    Resume upload is required.
+                  </div>
                 </div>
               </div>
 

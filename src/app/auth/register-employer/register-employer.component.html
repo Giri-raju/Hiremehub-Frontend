@@ -23,40 +23,65 @@
                   <div class="col-md-6 mb-3">
                     <label><i class="fa-solid fa-envelope"></i> Email</label>
                     <input type="email" formControlName="email" class="form-control" />
+                    <div *ngIf="employerForm.get('email')?.touched && employerForm.get('email')?.invalid" class="text-danger small">
+                      Enter a valid email address.
+                    </div>
                   </div>
+              
                   <div class="col-md-6 mb-3">
                     <label><i class="fa-solid fa-lock"></i> Password</label>
                     <input type="password" formControlName="password" class="form-control" />
+                    <div class="text-muted small ps-2">Must be 6–15 characters with upper, lower, number & symbol</div>
+                    <div *ngIf="employerForm.get('password')?.touched && employerForm.get('password')?.invalid" class="text-danger small">
+                      Password must meet the specified complexity.
+                    </div>
                   </div>
                 </div>
-      
+              
                 <div class="row">
                   <div class="col-md-6 mb-3">
                     <label><i class="fa-solid fa-industry"></i> Company Name</label>
                     <input type="text" formControlName="companyName" class="form-control" />
+                    <div *ngIf="employerForm.get('companyName')?.touched && employerForm.get('companyName')?.invalid" class="text-danger small">
+                      Company name is required.
+                    </div>
                   </div>
+              
                   <div class="col-md-6 mb-3">
                     <label><i class="fa-solid fa-person"></i> Contact Person</label>
                     <input type="text" formControlName="contactPerson" class="form-control" />
+                    <div *ngIf="employerForm.get('contactPerson')?.touched && employerForm.get('contactPerson')?.invalid" class="text-danger small">
+                      Contact person is required.
+                    </div>
                   </div>
                 </div>
-      
+              
                 <div class="row">
                   <div class="col-md-6 mb-3">
                     <label><i class="fa-solid fa-location-dot"></i> Company Location</label>
                     <input type="text" formControlName="companyLocation" class="form-control" />
+                    <div *ngIf="employerForm.get('companyLocation')?.touched && employerForm.get('companyLocation')?.invalid" class="text-danger small">
+                      Location is required.
+                    </div>
                   </div>
+              
                   <div class="col-md-6 mb-3">
                     <label><i class="fa-solid fa-phone"></i> Phone</label>
                     <input type="text" formControlName="phone" class="form-control" />
+                    <div *ngIf="employerForm.get('phone')?.touched && employerForm.get('phone')?.invalid" class="text-danger small">
+                      Phone must be exactly 10 digits.
+                    </div>
                   </div>
                 </div>
-      
+              
                 <div class="mb-3">
                   <label><i class="fa-solid fa-align-left"></i> Company Description</label>
                   <textarea formControlName="companyDescription" class="form-control" rows="3"></textarea>
+                  <div *ngIf="employerForm.get('companyDescription')?.touched && employerForm.get('companyDescription')?.invalid" class="text-danger small">
+                    Description is required.
+                  </div>
                 </div>
-      
+              
                 <button
                   type="submit"
                   class="btn d-block mx-auto mt-3"
@@ -66,6 +91,7 @@
                   <i class="fa-solid fa-paper-plane"></i> Register
                 </button>
               </form>
+              
       
               <p class="text-center mt-4">
                 Already have an account?

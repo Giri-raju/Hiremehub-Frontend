@@ -8,7 +8,6 @@ import { ApplicationService } from 'src/app/services/application.service';
   templateUrl: './job-detail.component.html',
   styleUrls: ['./job-detail.component.css']
 })
-
 export class JobDetailComponent implements OnInit {
   job: any;
   hasApplied = false;
@@ -22,8 +21,30 @@ export class JobDetailComponent implements OnInit {
   ngOnInit(): void {
     const id = +this.route.snapshot.paramMap.get('id')!;
     this.jobSearchService.getJobById(id).subscribe({
-      next: data => this.job = data,
+      next: data => {
+        this.job = data;
+        this.checkIfApplied(); // ✅ Check application status after loading job
+      },
       error: err => console.error('Failed to load job:', err)
+    });
+  }
+
+  checkIfApplied(): void {
+    const userDetailsString = localStorage.getItem('userDetails');
+    if (!userDetailsString) return;
+
+    const userId = JSON.parse(userDetailsString).userId;
+
+    this.appService.getSeekerIdByUserId(userId).subscribe({
+      next: (seekerId) => {
+        this.appService.getApplicationsBySeekerId(seekerId).subscribe({
+          next: (apps) => {
+            this.hasApplied = apps.some(app => app.job.jobId === this.job.jobId);
+          },
+          error: (err) => console.warn('Could not fetch applications:', err)
+        });
+      },
+      error: (err) => console.warn('Seeker not found:', err)
     });
   }
 
@@ -40,7 +61,7 @@ export class JobDetailComponent implements OnInit {
         this.appService.applyToJob(this.job.jobId, seekerId).subscribe({
           next: () => {
             alert('Application submitted successfully!');
-            this.hasApplied = true;  // ✅ Set flag to true
+            this.hasApplied = true;
           },
           error: err => alert('Failed to apply: ' + (err.error.message || 'Unknown error'))
         });
@@ -49,4 +70,3 @@ export class JobDetailComponent implements OnInit {
     });
   }
 }
-

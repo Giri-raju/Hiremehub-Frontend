@@ -42,14 +42,11 @@
   </section>
 
   <div class="cta">
-    <button
-      class="btn"
-      [ngClass]="hasApplied ? 'btn-danger' : 'btn-success'"
-      [disabled]="hasApplied"
-      (click)="apply()"
-    >
-      {{ hasApplied ? "Applied" : "Apply" }}
+    <button *ngIf="!hasApplied" class="btn btn-success" (click)="apply()">
+      Apply
     </button>
+
+    <button *ngIf="hasApplied" class="btn btn-danger" disabled>Applied</button>
   </div>
 </div>
 <app-footer></app-footer>
